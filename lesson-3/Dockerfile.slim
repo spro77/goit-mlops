@@ -1,0 +1,32 @@
+# ---------- builder: installs and trims the Python dependencies ----------
+FROM python:3.13-slim AS builder
+
+# CPU-only wheels: on amd64 the default PyPI wheels pull in several GB of CUDA.
+ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir --prefix=/install \
+        --extra-index-url "${TORCH_INDEX_URL}" -r requirements.txt \
+    # C++ headers, CMake files and test suites are not used at inference time
+    && cd /install/lib/python3.13/site-packages \
+    && rm -rf torch/include torch/share \
+    && find . -type d -name tests -prune -exec rm -rf {} +
+
+# ---------- runtime: only the dependencies, the code and the model ----------
+FROM python:3.13-slim AS runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN useradd --system --no-create-home appuser
+
+WORKDIR /app
+
+COPY --from=builder /install /usr/local
+COPY --chown=appuser app/inference.py app/inference.py
+COPY --chown=appuser model/model.pt model/model.pt
+
+USER appuser
+
+ENTRYPOINT ["python", "app/inference.py"]
+CMD ["example.jpg"]

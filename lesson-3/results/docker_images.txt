@@ -1,0 +1,3 @@
+REPOSITORY                              TAG             IMAGE ID       CREATED              SIZE
+ml-infer-slim                           1.0             f19c7381b7e4   18 seconds ago       960MB
+ml-infer-fat                            1.0             bad60bfe18ff   About a minute ago   2.82GB

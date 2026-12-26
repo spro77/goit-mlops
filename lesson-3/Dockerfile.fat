@@ -1,0 +1,21 @@
+# Simple single-stage image, kept unoptimized on purpose as the baseline.
+FROM python:3.13
+
+WORKDIR /app
+
+# System dependencies
+RUN apt-get update
+RUN apt-get install -y build-essential git curl
+
+# Python dependencies
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+# Code
+COPY app/ app/
+
+# Model
+COPY model/model.pt model/model.pt
+
+ENTRYPOINT ["python", "app/inference.py"]
+CMD ["example.jpg"]

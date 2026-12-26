@@ -1,0 +1,4 @@
+Top-3 predictions for example.jpg:
+1. class_id=285 confidence=0.214574 label=Egyptian cat
+2. class_id=282 confidence=0.156309 label=tiger cat
+3. class_id=281 confidence=0.139924 label=tabby

@@ -1,0 +1,32 @@
+# Values for the argocd-apps chart, rendered by templatefile() in main.tf.
+# Every directory namespace/<name> in the repository becomes an Argo CD
+# Application <name> that deploys into the namespace <name>.
+applicationsets:
+  namespaces:
+    namespace: ${namespace}
+    goTemplate: true
+    goTemplateOptions:
+      - missingkey=error
+    generators:
+      - git:
+          repoURL: ${repo_url}
+          revision: ${revision}
+          requeueAfterSeconds: 60
+          directories:
+            - path: namespace/*
+    template:
+      metadata:
+        name: "{{ .path.basename }}"
+      spec:
+        project: default
+        source:
+          repoURL: ${repo_url}
+          targetRevision: ${revision}
+          path: "{{ .path.path }}"
+        destination:
+          server: https://kubernetes.default.svc
+          namespace: "{{ .path.basename }}"
+        syncPolicy:
+          automated:
+            prune: true
+            selfHeal: true

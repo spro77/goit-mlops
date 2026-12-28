@@ -40,6 +40,12 @@ variable "cpu_instance_types" {
   default     = ["t3.small"]
 }
 
+variable "cpu_desired_size" {
+  description = "Initial number of cpu-nodes; one t3.small runs at most 11 pods, too few for Argo CD and the demo app"
+  type        = number
+  default     = 2
+}
+
 variable "gpu_instance_types" {
   description = "Instance types of the gpu-nodes group; use g4dn.xlarge or similar for real GPUs"
   type        = list(string)

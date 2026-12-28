@@ -33,7 +33,7 @@ eks-vpc-cluster/
 | Region | `us-east-2` |
 | VPC | `10.0.0.0/16`, 3 availability zones, 3 public and 3 private subnets, 1 NAT gateway |
 | EKS | `goit-mlops-eks`, Kubernetes 1.36, public API endpoint, nodes in private subnets |
-| `cpu-nodes` | `t3.small`, 1 node, label `workload=cpu` |
+| `cpu-nodes` | `t3.small`, 2 nodes, label `workload=cpu` |
 | `gpu-nodes` | `t3.small`, 1 node, label `workload=gpu`, taint `nvidia.com/gpu=true:NoSchedule` |
 
 ### About `gpu-nodes`
@@ -101,7 +101,7 @@ kubectl get nodes -L workload
 kubectl get pods -A -o wide
 ```
 
-Both nodes must be `Ready`. The CoreDNS pods run only on the `cpu-nodes` node, because they do not tolerate the GPU taint:
+All nodes must be `Ready`. The CoreDNS pods run only on `cpu-nodes`, because they do not tolerate the GPU taint. The screenshot was taken with one node in `cpu-nodes`:
 
 ![kubectl get nodes](screenshots/03-kubectl-get-nodes.jpg)
 

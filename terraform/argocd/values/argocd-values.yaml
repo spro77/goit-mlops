@@ -1,0 +1,57 @@
+# Values for the argo-cd chart: https://github.com/argoproj/argo-helm/tree/main/charts/argo-cd
+
+configs:
+  cm:
+    # How often Argo CD checks Git for changes
+    timeout.reconciliation: 60s
+    timeout.reconciliation.jitter: 0s
+  params:
+    # How long the server and the controller wait for the repo server
+    server.repo.server.timeout.seconds: "120"
+    controller.repo.server.timeout.seconds: "120"
+  rbac:
+    # Authenticated users can only read unless they are mapped to role:admin
+    policy.default: role:readonly
+    policy.csv: |
+      g, admin, role:admin
+
+server:
+  service:
+    type: ClusterIP
+  # Plain HTTP: the UI is reachable only through kubectl port-forward
+  extraArgs:
+    - --insecure
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+
+controller:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+
+repoServer:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+
+applicationSet:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+
+redis:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+
+# Not needed here: no SSO and no notifications
+dex:
+  enabled: false
+notifications:
+  enabled: false

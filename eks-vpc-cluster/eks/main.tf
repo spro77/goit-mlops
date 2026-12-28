@@ -41,8 +41,8 @@ module "eks" {
       instance_types  = var.cpu_instance_types
 
       min_size     = 1
-      max_size     = 2
-      desired_size = 1
+      max_size     = 3
+      desired_size = var.cpu_desired_size
 
       labels = {
         workload = "cpu"

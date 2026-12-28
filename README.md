@@ -24,6 +24,7 @@ Argo CD is installed in the EKS cluster with Terraform and deploys everything th
         ├── outputs.tf
         ├── terraform.tf
         ├── backend.tf                  # S3 state: argocd/terraform.tfstate
+        ├── screenshots/                # results of a real run
         └── values/
             ├── argocd-values.yaml      # service, extraArgs, RBAC, timeouts
             └── applicationset-values.yaml
@@ -49,6 +50,8 @@ cd terraform/argocd
 terraform init
 terraform apply
 ```
+
+![terraform apply](terraform/argocd/screenshots/01-terraform-apply.jpg)
 
 ## 2. Check Argo CD
 
@@ -79,6 +82,10 @@ kubectl get applications -n infra-tools
 
 Two Applications, `application` and `infra-tools`, must be `Synced` and `Healthy`.
 
+This is the state before the demo application was pushed. The `application` namespace exists but is still empty:
+
+![Argo CD pods and Applications](terraform/argocd/screenshots/02-argocd-pods.jpg)
+
 If an Application is not, look at its conditions and events:
 
 ```bash
@@ -103,6 +110,10 @@ Change a manifest in `goit-argo`, for example `replicas` in `namespace/applicati
 ```bash
 kubectl get deploy -n application -w
 ```
+
+The demo application was deployed this way. `demo-nginx.yaml` was pushed after Argo CD was already running, and no `kubectl apply` was used. The revision synced by Argo CD is the same commit that is in `main`:
+
+![Demo application deployed after git push](terraform/argocd/screenshots/03-gitops-deploy.jpg)
 
 ## 7. Delete the resources
 
